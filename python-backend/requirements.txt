@@ -1,0 +1,11 @@
+# ALIA Python Backend Dependencies
+
+# AI Providers (optional)
+google-generativeai>=0.3.0
+openai>=1.0.0
+
+# HTTP and utilities
+requests>=2.31.0
+
+# System utilities
+psutil>=5.9.0

@@ -1,0 +1,57 @@
+/* ALIA - Modern Light Theme Styles */
+
+.root {
+    -fx-background-color: #f5f5f7;
+    -fx-font-family: "System", "San Francisco", "Helvetica Neue", sans-serif;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: derive(#c7c7cc, -10%);
+    -fx-background-radius: 5;
+}
+
+.split-pane {
+    -fx-background-color: #f5f5f7;
+}
+
+.split-pane .split-pane-divider {
+    -fx-background-color: #e5e5ea;
+    -fx-padding: 0 1 0 1;
+}
+
+.button:hover {
+    -fx-background-color: derive(#0a84ff, 10%);
+}
+
+.text-field:focused {
+    -fx-border-color: #0a84ff;
+    -fx-border-width: 2;
+}
+
+.message-bubble {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 4, 0, 0, 2);
+}
+
+.terminal {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    -fx-font-size: 13px;
+}
+
+.status-bar {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f5f5f7);
+    -fx-border-color: #e5e5ea;
+    -fx-border-width: 1 0 0 0;
+}
+
+.header {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f5f5f7);
+    -fx-border-color: #e5e5ea;
+    -fx-border-width: 0 0 1 0;
+}
+
+.scroll-pane .viewport,
+.scroll-pane .content {
+    -fx-background-color: transparent;
+}

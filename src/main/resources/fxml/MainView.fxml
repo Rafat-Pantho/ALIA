@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.alia.controller.MainViewController"
+            fx:id="root"
+            styleClass="root-pane">
+    
+    <!-- Top Header -->
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="15">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            
+            <!-- Toggle Side Panel Button -->
+            <Button fx:id="toggleSideButton" text="☰" styleClass="toggle-button" onAction="#onToggleSidePanel"/>
+            
+            <!-- App Logo (app logo 1 inside app) -->
+            <ImageView fx:id="headerLogo" fitHeight="40" fitWidth="40" preserveRatio="true"/>
+            
+            <!-- Title -->
+            <VBox spacing="2">
+                <Label text="ALIA" styleClass="app-title"/>
+                <Label text="Arch Linux Intelligent Assistant" styleClass="app-subtitle"/>
+            </VBox>
+            
+            <!-- Spacer -->
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <!-- Theme Toggle Button -->
+            <Button fx:id="themeToggleButton" text="🌙" styleClass="toggle-button" onAction="#onToggleTheme"/>
+            
+            <!-- Toggle Right Panel Button -->
+            <Button fx:id="toggleRightButton" text="🖼" styleClass="toggle-button-right" onAction="#onToggleRightPanel"/>
+        </HBox>
+    </top>
+    
+    <!-- Main Content Area -->
+    <center>
+        <HBox fx:id="mainContent" fillHeight="true">
+            
+            <!-- Left Side Panel (Chat History) -->
+            <VBox fx:id="sidePanel" styleClass="side-panel" spacing="15" alignment="TOP_CENTER" minWidth="0">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <Label text="Chat History" styleClass="panel-title"/>
+                <ListView fx:id="chatHistoryList" VBox.vgrow="ALWAYS" styleClass="chat-history-list"/>
+                <Button fx:id="newChatButton" text="+ New Chat" maxWidth="Infinity" styleClass="action-button" onAction="#onNewChat"/>
+                <Button fx:id="settingsButton" text="⚙ Settings" maxWidth="Infinity" styleClass="action-button" onAction="#onSettings"/>
+            </VBox>
+            
+            <!-- Center Area (Chat + Terminal Split) -->
+            <VBox HBox.hgrow="ALWAYS" minWidth="200.0">
+                <SplitPane fx:id="centerSplit" orientation="VERTICAL" dividerPositions="0.65" VBox.vgrow="ALWAYS">
+                    
+                    <!-- Top: Chat Area -->
+                    <VBox>
+                        <VBox spacing="10" VBox.vgrow="ALWAYS">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            
+                            <Label text="Chat with ALIA" styleClass="section-title"/>
+                            
+                            <ScrollPane fx:id="chatScrollPane" fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="chat-scroll">
+                                <VBox fx:id="chatContainer" spacing="10" styleClass="chat-container">
+                                    <padding>
+                                        <Insets top="20" right="20" bottom="20" left="20"/>
+                                    </padding>
+                                </VBox>
+                            </ScrollPane>
+                        </VBox>
+                        
+                        <!-- Message Input Area -->
+                        <VBox spacing="5">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            
+                            <!-- Loading Indicator - moved to top -->
+                            <Label fx:id="loadingLabel" text="●●● ALIA is thinking..." visible="false" styleClass="loading-label"/>
+                            
+                            <HBox spacing="10" alignment="CENTER">
+                                <TextArea fx:id="messageInput" promptText="Ask ALIA anything... (Shift+Enter for new line, Enter to send)" 
+                                          wrapText="true" prefRowCount="3" maxHeight="150" HBox.hgrow="ALWAYS" styleClass="message-input"/>
+                                <Button fx:id="sendButton" text="Send" prefHeight="40" prefWidth="80" styleClass="send-button" onAction="#onSendMessage"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                    
+                    <!-- Bottom: Terminal Area -->
+                    <VBox spacing="10">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                        
+                        <Label text="Terminal Output" styleClass="section-title"/>
+                        
+                        <TextArea fx:id="terminalOutput" editable="false" wrapText="true" prefRowCount="10" VBox.vgrow="ALWAYS" styleClass="terminal-output"/>
+                        
+                        <!-- Terminal Input Area -->
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text=">" styleClass="terminal-prompt"/>
+                            <TextField fx:id="terminalInput" promptText="Enter command and press Enter..." HBox.hgrow="ALWAYS" styleClass="terminal-input"/>
+                            <Button fx:id="clearTerminalButton" text="Clear" styleClass="action-button" onAction="#onClearTerminal"/>
+                        </HBox>
+                    </VBox>
+                    
+                </SplitPane>
+            </VBox>
+            
+            <!-- Right Mascot Panel -->
+            <VBox fx:id="rightMascotPanel" alignment="CENTER" minWidth="0" VBox.vgrow="ALWAYS" styleClass="mascot-panel">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <ImageView fx:id="mascotImageView" preserveRatio="true"/>
+            </VBox>
+            
+        </HBox>
+    </center>
+    
+    <!-- Bottom Status Bar -->
+    <bottom>
+        <Label fx:id="statusLabel" text="Ready - ALIA is here to help! 💙" styleClass="status-label">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </Label>
+    </bottom>
+    
+</BorderPane>

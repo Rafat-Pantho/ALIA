@@ -1,0 +1,11 @@
+{
+  "ai_provider": "gemini",
+  "api_key": "YOUR_API_KEY_HERE",
+  "gemini_api_key": "YOUR_GEMINI_API_KEY_HERE",
+  "openai_api_key": "YOUR_OPENAI_API_KEY_HERE",
+  "personality": "friendly_waifu_tsundere",
+  "terminal_timeout": 30,
+  "max_output_lines": 1000,
+  "gemini_model": "gemini-2.5-flash",
+  "openai_model": "gpt-4"
+}

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Scene Builder Friendly Settings Dialog -->
+<DialogPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.alia.controller.SettingsController" prefHeight="500.0" prefWidth="600.0">
+   <content>
+      <VBox spacing="16.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <!-- Header -->
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="ALIA Settings" />
+            <Separator />
+            
+            <!-- Settings Content in TabPane -->
+            <TabPane prefHeight="350.0" prefWidth="560.0" tabClosingPolicy="UNAVAILABLE">
+              <tabs>
+                <!-- AI Provider Tab -->
+                <Tab text="AI Provider">
+                  <content>
+                    <GridPane hgap="15.0" vgap="15.0">
+                      <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="150.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="350.0" />
+                      </columnConstraints>
+                      <children>
+                        <Label text="AI Provider:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="aiProviderCombo" prefWidth="350.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        
+                        <Label text="API Key:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <PasswordField fx:id="apiKeyField" prefWidth="350.0" promptText="Enter your API key" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        
+                        <Label text="Model Name:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="modelField" prefWidth="350.0" promptText="e.g., gemini-2.5-flash" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        
+                        <Label text="Personality:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <ComboBox fx:id="personalityCombo" prefWidth="350.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                      </children>
+                      <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                      </padding>
+                    </GridPane>
+                  </content>
+                </Tab>
+                
+                <!-- Terminal Settings Tab -->
+                <Tab text="Terminal">
+                  <content>
+                    <GridPane hgap="15.0" vgap="15.0">
+                      <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="180.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="320.0" />
+                      </columnConstraints>
+                      <children>
+                        <Label text="Command Timeout (seconds):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Spinner fx:id="timeoutSpinner" editable="true" prefWidth="120.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        
+                        <Label text="Max Output Lines:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Spinner fx:id="maxLinesSpinner" editable="true" prefWidth="120.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        
+                        <Label text="Show Terminal Panel:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <CheckBox fx:id="showTerminalCheck" text="Display terminal output" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                      </children>
+                      <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                      </padding>
+                    </GridPane>
+                  </content>
+                </Tab>
+                
+                <!-- Appearance Tab -->
+                <Tab text="Appearance">
+                  <content>
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+                      <VBox spacing="15.0">
+                        <children>
+                          <CheckBox fx:id="darkModeCheck" text="Dark Mode" />
+                          <CheckBox fx:id="showMascotCheck" text="Show Mascot Panel" />
+                          
+                          <Separator />
+                          
+                          <Label text="Theme Settings:" style="-fx-font-weight: bold;" />
+                          <RadioButton fx:id="autoThemeRadio" text="Auto (Follow System)" />
+                          <RadioButton fx:id="lightThemeRadio" text="Light Theme" />
+                          <RadioButton fx:id="darkThemeRadio" text="Dark Theme" />
+                          
+                          <Separator />
+                          
+                          <Label text="Window Settings:" style="-fx-font-weight: bold;" />
+                          <CheckBox fx:id="alwaysOnTopCheck" text="Always on Top" />
+                          <CheckBox fx:id="minimizeToTrayCheck" text="Minimize to System Tray" />
+                        </children>
+                        <padding>
+                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                        </padding>
+                      </VBox>
+                    </ScrollPane>
+                  </content>
+                </Tab>
+                
+                <!-- Advanced Tab -->
+                <Tab text="Advanced">
+                  <content>
+                    <VBox spacing="15.0">
+                      <children>
+                        <Label text="Developer Settings:" style="-fx-font-weight: bold;" />
+                        <CheckBox fx:id="debugModeCheck" text="Debug Mode (Verbose Logging)" />
+                        <CheckBox fx:id="developerModeCheck" text="Developer Mode (Show Tech Details)" />
+                        
+                        <Separator />
+                        
+                        <Label text="Backend Settings:" style="-fx-font-weight: bold;" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                          <children>
+                            <Label text="Backend Port:" />
+                            <TextField fx:id="backendPortField" prefWidth="100.0" promptText="8080" />
+                          </children>
+                        </HBox>
+                        
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                          <children>
+                            <Label text="Auto-restart Backend:" />
+                            <CheckBox fx:id="autoRestartCheck" />
+                          </children>
+                        </HBox>
+                      </children>
+                      <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                      </padding>
+                    </VBox>
+                  </content>
+                </Tab>
+              </tabs>
+            </TabPane>
+         </children>
+      </VBox>
+   </content>
+   
+   <!-- Dialog Buttons -->
+   <buttonTypes>
+      <ButtonType fx:constant="OK" />
+      <ButtonType fx:constant="CANCEL" />
+   </buttonTypes>
+</DialogPane>

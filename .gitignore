@@ -1,0 +1,59 @@
+# API Keys and Configuration
+alia-config.json
+python-backend/alia-config.json
+
+# App Resources (keep local)
+app-resources/
+
+# Build artifacts
+build/
+alia.jar
+dist/
+target/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.venv/
+python-backend/venv/
+
+# JavaFX SDK (downloaded locally)
+lib/javafx-sdk-*/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+
+# Old documentation files
+*_OLD.md
+CLEANUP_COMPLETE.md
+FINAL_ISSUE_RESOLUTION.md
+ISSUE_RESOLUTION_SUMMARY.md
+PROJECT_STRUCTURE.md
+scene-builder-test.md

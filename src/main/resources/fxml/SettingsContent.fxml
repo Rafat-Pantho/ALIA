@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Content-only FXML for Settings; open this in Scene Builder -->
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      spacing="0">
+    <children>
+        <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <tabs>
+                <!-- General Tab -->
+                <Tab text="General">
+                    <content>
+                        <GridPane hgap="12" vgap="12" style="-fx-padding: 16;">
+                            <columnConstraints>
+                                <ColumnConstraints halignment="RIGHT" minWidth="140"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="AI Provider:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="aiProviderCombo" prefWidth="360" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="API Key:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <PasswordField fx:id="apiKeyField" prefWidth="360" promptText="Enter your API key" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Model Name:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="modelField" prefWidth="360" promptText="e.g., gemini-2.0-flash-exp" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </content>
+                </Tab>
+
+                <!-- Terminal Tab -->
+                <Tab text="Terminal">
+                    <content>
+                        <GridPane hgap="12" vgap="12" style="-fx-padding: 16;">
+                            <columnConstraints>
+                                <ColumnConstraints halignment="RIGHT" minWidth="180"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Command Timeout (seconds):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <Spinner fx:id="timeoutSpinner" prefWidth="140" editable="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Max Output Lines:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <Spinner fx:id="maxLinesSpinner" prefWidth="140" editable="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </content>
+                </Tab>
+
+                <!-- Appearance Tab -->
+                <Tab text="Appearance">
+                    <content>
+                        <VBox spacing="10" style="-fx-padding: 16;">
+                            <CheckBox fx:id="showMascotCheck" text="Show Mascot Panel"/>
+                            <CheckBox fx:id="darkModeCheck" text="Dark Mode"/>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </children>
+</VBox>
