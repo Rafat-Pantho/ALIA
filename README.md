@@ -25,6 +25,19 @@ The app is not properly finished. There are a lot of bugs to be fixed and not al
 - Performance optimizations required
 - Documentation is incomplete
 
+## 🎯 Purpose
+
+ALIA (Arch Linux Intelligent Assistant) exists to make working with Arch Linux faster, clearer, and more approachable—especially for newcomers—while still being powerful for experienced users. Core purposes of this project:
+
+1. Project Scaffolding Assistance: Help users design and generate sensible project folder structures or starter templates (e.g., Python script layout, Java module skeleton, small app prototypes).
+2. Package Installation & Setup: Simplify installing, updating, removing, and configuring packages from Arch repositories (and eventually AUR helpers) with safe, human‑readable explanations before execution.
+3. Arch Knowledge Querying: Let users ask natural language questions about Arch Linux concepts, official repos, common packages, usage patterns, and receive concise, trustworthy guidance.
+4. System & Config Assistance (Non‑Bootloader): Help inspect and adjust non‑bootloader configuration files (e.g., pacman.conf, locale, mirrors, service units) with preview diffs before applying changes.
+5. Workflow Simplification: Reduce repetitive terminal friction by combining chat + command + context so routine Arch usage (maintenance, diagnostics, exploration) becomes easier and more discoverable.
+6. Beginner Onboarding: Provide friendly, contextual explanations, step-by-step instructions, and guardrails so new Arch users can learn while doing instead of copy‑pasting blindly.
+
+Planned expansions of the Purpose scope include: safe AUR integration, profile-based environment provisioning (gaming / dev / media), and guided recovery helpers.
+
 ## 🚀 Features
 
 - **AI-Powered Assistant**: Integration with Google Gemini and OpenAI APIs
